@@ -1,0 +1,81 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sales Analytics Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{% static 'sales_dashboard/css/dashboard.css' %}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<main class="dashboard">
+
+    <header class="header">
+        <div>
+            <h1>Sales Analytics</h1>
+            <p>Monitor your business performance</p>
+        </div>
+
+        <div class="filters">
+            <button data-months="3">3M</button>
+            <button data-months="6" class="active">6M</button>
+            <button data-months="12">12M</button>
+        </div>
+    </header>
+
+    <section class="stats">
+
+        <article class="stat-card">
+            <p>Total Revenue</p>
+            <h2 id="revenue">₹0</h2>
+        </article>
+
+        <article class="stat-card">
+            <p>Total Orders</p>
+            <h2 id="orders">0</h2>
+        </article>
+
+    </section>
+
+    <p id="loading">Loading sales data...</p>
+
+    <p id="empty" hidden>
+        No sales data available for this period.
+    </p>
+
+    <p id="error" hidden>
+        Unable to load sales data. Please try again.
+    </p>
+
+    <section class="charts">
+
+        <article class="chart-card">
+            <h3>Monthly Revenue</h3>
+            <canvas id="salesChart"></canvas>
+        </article>
+
+        <article class="chart-card">
+            <h3>Sales by Category</h3>
+            <canvas id="categoryChart"></canvas>
+        </article>
+
+    </section>
+
+</main>
+
+<script>
+    const apiUrl = "{% url 'sales_data' %}";
+</script>
+
+<script src="{% static 'sales_dashboard/js/dashboard.js' %}"></script>
+
+</body>
+</html>
